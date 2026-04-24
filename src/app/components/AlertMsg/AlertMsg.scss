@@ -1,0 +1,67 @@
+$error-color: #e53e3e;
+$warning-color: #ed8936;
+$success-color: #38a169;
+$white: #ffffff;
+$shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+$transition: all 0.3s ease;
+
+$mobile: 425px;
+
+
+@mixin box-shadow {
+  box-shadow: $shadow;
+}
+
+@mixin transition {
+  transition: $transition;
+}
+
+@mixin responsive($breakpoint) {
+  @media (max-width: $breakpoint) {
+    @content;
+  }
+}
+
+
+// Alert Component
+.alert {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  padding: 15px 20px;
+  border-radius: 8px;
+  color: $white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-width: 300px;
+  max-width: 90%;
+  z-index: 1000;
+  @include box-shadow;
+  @include transition;
+
+  @include responsive($mobile) {
+    top: 10px;
+    right: 10px;
+    min-width: auto;
+    width: calc(100% - 20px);
+  }
+
+  &.alert-success {
+    background-color: $success-color;
+  }
+
+  &.alert-error {
+    background-color: $error-color;
+  }
+
+  .alert-close {
+    background: none;
+    border: none;
+    color: $white;
+    font-size: 20px;
+    cursor: pointer;
+    margin-left: 15px;
+    padding: 0;
+  }
+}

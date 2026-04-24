@@ -1,0 +1,507 @@
+// Variables
+$mobile-width: 320px;
+$tablet-width: 768px;
+$laptop-width: 1024px;
+$desktop-width: 1440px;
+$record-colors: (
+  'lab': #e3f2fd,
+  'prescription': #e8f5e9,
+  'diagnosis': #fff3e0,
+  'procedure': #f3e5f5,
+  'treatment': #ffebee,
+  'follow-up': #e0f7fa,
+  'note': #f9fbe7
+);
+$medical-record-color: #4a90e2;
+$lab-test-primary: #5c6bc0;
+$lab-test-secondary: #e8eaf6;
+$lab-test-accent: #303f9f;
+$lab-test-success: #66bb6a;
+$lab-test-warning: #ffa726;
+$lab-test-danger: #ef5350;
+
+// Mixins
+@mixin mobile {
+  @media (min-width: #{$mobile-width}) and (max-width: #{$tablet-width - 1px}) {
+    @content;
+  }
+}
+
+@mixin tablet {
+  @media (min-width: #{$tablet-width}) and (max-width: #{$laptop-width - 1px}) {
+    @content;
+  }
+}
+
+@mixin laptop {
+  @media (min-width: #{$laptop-width}) and (max-width: #{$desktop-width - 1px}) {
+    @content;
+  }
+}
+
+@mixin desktop {
+  @media (min-width: #{$desktop-width}) {
+    @content;
+  }
+}
+
+
+.medical-records {
+  width: 100%;
+  margin: 0 auto;
+  color: #333;
+  padding: 1rem;
+  box-sizing: border-box;
+  
+  &-loading,
+  &-error,
+  &-empty {
+    text-align: center;
+    padding: 3rem;
+    font-size: 1.3rem;
+    color: #666;
+    background: #f9f9f9;
+    border-radius: 10px;
+    margin: 2rem 0;
+    
+    &::before {
+      display: block;
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+  }
+  
+  &-loading::before {
+    content: '⏳';
+  }
+  
+  &-error {
+    color: $medical-record-color;
+    
+    &::before {
+      content: '⚠️';
+      color: $medical-record-color;
+    }
+  }
+  
+  &-empty::before {
+    content: '📝';
+    color: #666;
+  }
+  
+  &-title {
+    font-size: 2.2rem;
+    margin-bottom: 2rem;
+    color: #2c3e50;
+    position: relative;
+    padding-bottom: 1rem;
+    font-weight: 600;
+    border-bottom: 2px solid #eaeaea;
+  }
+}
+
+.table-container {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  margin-bottom: 2rem;
+  background: #fff;
+}
+
+.medical-records-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+  
+  thead {
+    background-color: #f8f9fa;
+    
+    th {
+      padding: 1rem;
+      text-align: left;
+      font-weight: 600;
+      color: #2c3e50;
+      border-bottom: 2px solid #eaeaea;
+    }
+  }
+  
+  tbody {
+    tr.record-row {
+      border-bottom: 1px solid #eaeaea;
+      transition: background-color 0.2s ease;
+      
+      &:hover {
+        background-color: #f8f9fa;
+      }
+      
+      td {
+        padding: 1rem;
+        vertical-align: top;
+      }
+    }
+    
+    tr.expanded-details {
+      background-color: #fafafa;
+      
+      td {
+        padding: 0;
+        border-top: 0;
+      }
+    }
+  }
+}
+
+.record-date {
+  white-space: nowrap;
+  color: #666;
+  font-size: 0.9rem;
+}
+
+.type-badge {
+  padding: 0.3rem 0.8rem;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: bold;
+  text-transform: capitalize;
+  white-space: nowrap;
+  
+  @each $type, $color in $record-colors {
+    &.#{$type} {
+      background-color: $color;
+      color: darken($color, 50%);
+    }
+  }
+}
+
+.record-title {
+  font-weight: 500;
+  color: black;
+}
+
+.record-description {
+  color: #666;
+  line-height: 1.5;
+}
+
+.record-actions {
+  text-align: center;
+  
+  .expand-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+    padding: 0.3rem 1.5rem;
+    border-radius: 4px;
+    transition: background-color 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+     color: #06107e;
+    
+    &:hover {
+      color: #232fbf;
+      background: none;
+    }
+  }
+}
+
+.details-content {
+  padding: 1.5rem;
+  border-top: 1px solid #eaeaea;
+}
+
+.full-details-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.detail-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  
+  @include mobile {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+}
+
+.detail-section {
+  h4 {
+    margin: 0 0 0.5rem 0;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #333;
+  }
+  
+  p {
+    margin: 0;
+    line-height: 1.6;
+    color: #555;
+    white-space: pre-wrap;
+    word-break: break-word;
+    padding: 0.75rem;
+    background: #f8f9fa;
+    border-radius: 6px;
+    border-left: 3px solid $medical-record-color;
+  }
+}
+
+.lab-tests-section {
+  // margin-top: 2rem;
+  // border-top: 1px dashed #e0e0e0;
+  
+  h4 {
+    margin: 0 0 1.5rem 0;
+    color: $lab-test-primary;
+    font-size: 1.2rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    
+  }
+}
+
+.lab-tests-grid {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.lab-test-card {
+  background: linear-gradient(135deg, #ffffff 0%, #f5f7ff 100%);
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 12px rgba(92, 107, 192, 0.15);
+  border: 1px solid #e0e0e0;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(92, 107, 192, 0.2);
+  }
+  
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 5px;
+    height: 100%;
+    background: linear-gradient(to bottom, $lab-test-primary, $lab-test-accent);
+  }
+  
+  .lab-test-header {
+    margin-bottom: 1rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid #e8eaf6;
+    
+    h5 {
+      margin: 0;
+      color: $lab-test-primary;
+      font-size: 1.1rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      
+    }
+  }
+}
+
+.lab-test-details {
+  .detail-row {
+    display: flex;
+    margin-bottom: 0.75rem;
+    font-size: 0.95rem;
+    align-items: flex-start;
+    
+    .detail-label {
+      font-weight: 600;
+      color: #5c6bc0;
+      min-width: 100px;
+      flex-shrink: 0;
+      // display: flex;
+      align-items: center;
+      
+    }
+    
+    .detail-value {
+      color: #333;
+      flex: 1;
+      line-height: 1.5;
+      word-break: break-word;
+      padding-left: 10px;
+    }
+    
+    // Special styling for important information
+    &:nth-child(1) .detail-label { 
+      color: $lab-test-primary;
+      
+    }
+    
+    &:nth-child(2) .detail-label { 
+      color: $lab-test-primary;
+      
+    }
+    
+    &:nth-child(3) .detail-label { 
+      color: $lab-test-primary;
+    }
+    
+    // Results styling based on content
+    &:nth-child(4) .detail-value {
+      font-weight: 500;
+      padding: 0.25rem 0.5rem;
+      border-radius: 4px;
+      
+    }
+    
+    &:nth-child(5) .detail-value {     
+      padding: 0.5rem;
+      border-radius: 4px;
+      
+    }
+  }
+}
+
+// Status badge for test results 
+.test-status {
+  display: inline-block;
+  padding: 0.25rem 0.5rem;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  margin-left: 0.5rem;
+  
+  &.normal {
+    background-color: rgba($lab-test-success, 0.2);
+    color: darken($lab-test-success, 15%);
+  }
+  
+  &.abnormal {
+    background-color: rgba($lab-test-warning, 0.2);
+    color: darken($lab-test-warning, 15%);
+  }
+  
+  &.critical {
+    background-color: rgba($lab-test-danger, 0.2);
+    color: darken($lab-test-danger, 15%);
+  }
+}
+
+// Responsive Styles
+@include mobile {
+  .medical-records {
+    padding: 0.5rem;
+    
+    &-title {
+      font-size: 1.6rem;
+      margin-bottom: 1.5rem;
+    }
+  }
+  
+  .table-container {
+    border-radius: 0;
+    box-shadow: none;
+  }
+  
+  .medical-records-table {
+    font-size: 0.85rem;
+    
+    thead {
+      display: none;
+    }
+    
+    tbody {
+      tr.record-row {
+        display: block;
+        margin-bottom: 1rem;
+        border: 1px solid #eaeaea;
+        border-radius: 8px;
+        
+        td {
+          display: block;
+          padding: 0.75rem;
+          text-align: right;
+          
+          &::before {
+            content: attr(data-label);
+            float: left;
+            font-weight: bold;
+            color: $medical-record-color;
+          }
+        }
+      }
+    }
+  }
+  
+  .record-date {
+    font-size: 0.8rem;
+  }
+  
+  .type-badge {
+    font-size: 0.75rem;
+    padding: 0.2rem 0.6rem;
+  }
+  
+  .record-actions {
+    text-align: right;
+    border-top: 1px solid #eaeaea;
+    padding-top: 0.75rem;
+  }
+  
+  .lab-tests-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .lab-test-details {
+    .detail-row {
+      flex-direction: column;
+      
+      .detail-label {
+        min-width: auto;
+        margin-bottom: 0.25rem;
+        justify-content: flex-start;
+      }
+    }
+  }
+  
+  .lab-test-card {
+    padding: 1rem;
+    
+    .lab-test-header h5 {
+      font-size: 1rem;
+    }
+  }
+}
+
+@include tablet {
+  .medical-records-table {
+    font-size: 0.9rem;
+  }
+  
+}
+
+@include laptop {
+  .medical-records {    
+    &-title {
+      font-size: 2rem;
+    }
+  }
+}
+
+@include desktop {
+  .medical-records {
+    max-width: 1600px;
+  }
+  
+  .medical-records-table {
+    font-size: 1rem;
+  }
+
+}

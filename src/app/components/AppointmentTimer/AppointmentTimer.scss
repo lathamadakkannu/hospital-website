@@ -1,0 +1,358 @@
+// Color variables based on #2c5282
+$primary-blue: #2c5282;
+$primary-light: #4299e1;
+$primary-dark: #1a365d;
+$success-color: #38a169;
+$warning-color: #d69e2e;
+$critical-color: #e53e3e;
+$light-bg: #f7fafc;
+$white: #ffffff;
+
+
+.timer-warning-banner {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: linear-gradient(135deg, $primary-blue 0%, $primary-dark 100%);
+  padding: 16px 24px;
+  box-shadow: 0 4px 20px rgba(44, 82, 130, 0.25);
+  border-bottom: 3px solid $primary-light;
+
+  .timer-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    color: $white;
+    font-size: 16px;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .timer-icon {
+    font-size: 28px;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+  }
+
+  .timer-text {
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    strong {
+      font-size: 22px;
+      font-weight: 700;
+      padding: 6px 16px;
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 8px;
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(10px);
+    }
+  }
+}
+
+// Navbar Timer Component
+.navbar-timer-container {
+  cursor: pointer;
+  padding: 0px 12px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+  &:hover {
+    transform: translateY(-2px);
+    
+    .navbar-timer {
+      box-shadow: 0 8px 25px rgba(44, 82, 130, 0.3);
+      border-color: $primary-light;
+    }
+    
+    .timer-arrow {
+      transform: translateX(4px);
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid $primary-light;
+    outline-offset: 2px;
+    border-radius: 12px;
+  }
+}
+
+.navbar-timer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: $white;
+  padding: 10px 16px 10px 12px;
+  border-radius: 16px;
+  box-shadow: 
+    0 4px 12px rgba(44, 82, 130, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  border: 2px solid transparent;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  min-width: 200px;
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    width: 4px;
+    background: linear-gradient(to bottom, $primary-blue, $primary-light);
+    border-radius: 4px 0 0 4px;
+  }
+
+  &.warning {
+    &::before {
+      background: linear-gradient(to bottom, $warning-color, #f6ad55);
+    }
+    
+    .timer-value {
+      color: $warning-color;
+    }
+  }
+
+  &.critical {
+    &::before {
+      background: linear-gradient(to bottom, $critical-color, #fc8181);
+    }
+    
+    animation: pulse-critical 1s ease-in-out infinite;
+    
+    .timer-value {
+      color: $critical-color;
+    }
+    
+    .timer-alert {
+      animation: blink 1s ease-in-out infinite;
+    }
+  }
+
+  .timer-icon-wrapper {
+    position: relative;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .timer-icon {
+    font-size: 20px;
+    color: $primary-blue;
+    position: relative;
+    z-index: 2;
+  }
+
+  .timer-pulse {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: rgba(66, 153, 225, 0.15);
+    border-radius: 50%;
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  .timer-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    flex: 1;
+  }
+
+  .timer-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: #4a5568;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .timer-value-container {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .timer-value {
+    font-size: 20px;
+    font-weight: 700;
+    color: $primary-blue;
+    font-family: 'SF Mono', 'Roboto Mono', monospace;
+    letter-spacing: 1px;
+  }
+
+  .timer-alert {
+    font-size: 10px;
+    font-weight: 800;
+    color: $critical-color;
+    background: rgba(229, 62, 62, 0.1);
+    padding: 2px 6px;
+    border-radius: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .timer-arrow {
+    color: $primary-light;
+    font-size: 20px;
+    font-weight: 300;
+    transition: transform 0.3s ease;
+  }
+}
+
+// Animations
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  50% {
+    transform: scale(1.2);
+    opacity: 0.4;
+  }
+}
+
+@keyframes pulse-critical {
+  0%, 100% {
+    box-shadow: 
+      0 4px 12px rgba(229, 62, 62, 0.15),
+      inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  }
+  50% {
+    box-shadow: 
+      0 4px 20px rgba(229, 62, 62, 0.3),
+      inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  }
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+@keyframes slide-in {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+// Responsive Design
+@media (max-width: 768px) {
+  .timer-warning-banner {
+    padding: 12px 16px;
+    border-radius: 0 0 12px 12px;
+
+    .timer-content {
+      font-size: 14px;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .timer-icon {
+      font-size: 22px;
+    }
+
+    .timer-text {
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      
+      strong {
+        font-size: 18px;
+        padding: 4px 12px;
+      }
+    }
+  }
+
+  .navbar-timer-container {
+    padding: 4px 8px;
+  }
+
+  .navbar-timer {
+    min-width: auto;
+    padding: 8px 12px 8px 10px;
+    gap: 10px;
+
+    .timer-icon-wrapper {
+      width: 28px;
+      height: 28px;
+    }
+
+    .timer-icon {
+      font-size: 18px;
+    }
+
+    .timer-label {
+      font-size: 10px;
+    }
+
+    .timer-value {
+      font-size: 18px;
+    }
+
+    .timer-arrow {
+      font-size: 18px;
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .navbar-timer {
+    padding: 6px 10px 6px 8px;
+    gap: 8px;
+
+    .timer-icon-wrapper {
+      width: 24px;
+      height: 24px;
+    }
+
+    .timer-icon {
+      font-size: 16px;
+    }
+
+    .timer-text {
+      gap: 1px;
+    }
+
+    .timer-label {
+      font-size: 9px;
+    }
+
+    .timer-value {
+      font-size: 16px;
+    }
+    
+    .timer-alert {
+      font-size: 8px;
+      padding: 1px 4px;
+    }
+
+    .timer-arrow {
+      font-size: 16px;
+    }
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  .navbar-timer {
+    background: #2d3748;
+    
+    .timer-label {
+      color: #cbd5e0;
+    }
+    
+    &::before {
+      filter: brightness(1.2);
+    }
+  }
+}

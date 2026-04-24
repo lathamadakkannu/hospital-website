@@ -1,0 +1,394 @@
+@use "sass:color";
+
+:root {
+  --primary-color: #2c5282;
+  --secondary-color: #4277b8;
+}
+
+.profile {
+  width: 100%;
+  margin-top: 80px;
+  background-color: #ffffff;
+  position: relative;
+  height: calc(100vh - 80px); // Fixed height for the entire profile section
+
+  .profile-container {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+
+    // Sidebar Navigation - FIXED (No Scroll)
+    .profile-sidenav {
+      z-index: 100;
+      width: 250px;
+      background-color: #fff;
+      transition: all 0.3s ease;
+      position: relative;
+      height: 100%; // Take full height of container
+      box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+      overflow-y: hidden; // Prevent sidebar from scrolling
+
+      // Mobile close button
+      .menu {
+        display: none;
+        padding: 15px;
+        font-size: 24px;
+        cursor: pointer;
+        color: #666;
+        text-align: right;
+        position: absolute;
+        right: 0;
+        top: 0;
+      }
+
+      // Navigation items
+      .sideNav-lists {
+        padding: 20px 0;
+        margin-top: 20px;
+
+        .sideNav-list {
+          display: flex;
+          align-items: center;
+          padding: 12px 20px;
+          margin: 5px 0;
+          cursor: pointer;
+          color: #555;
+          transition: all 0.2s ease;
+
+          svg {
+            margin-right: 10px;
+            font-size: 18px;
+          }
+
+          p {
+            margin: 0;
+            font-size: 14px;
+          }
+
+          &:hover {
+            background-color: var(--primary-color);
+            color: #ffffff;
+          }
+
+          &.active {
+            background-color: var(--primary-color);
+            color: #ffffff;
+            font-weight: 500;
+          }
+        }
+      }
+
+      &.closed {
+        transform: translateX(-100%);
+      }
+    }
+
+    // Main Content Area - SCROLLABLE
+    .profile-content {
+      flex: 1;
+      padding: 20px;
+      background-color: #f9f9f9;
+      height: 100%; // Take full height
+      overflow-y: auto; // Only content area scrolls
+      
+      // Custom scrollbar styling for better UX
+      &::-webkit-scrollbar {
+        width: 8px;
+      }
+      
+      &::-webkit-scrollbar-track {
+        background: #f1f1f1;
+        border-radius: 4px;
+      }
+      
+      &::-webkit-scrollbar-thumb {
+        background: #c1c1c1;
+        border-radius: 4px;
+        
+        &:hover {
+          background: #a8a8a8;
+        }
+      }
+      
+      // For Firefox
+      scrollbar-width: thin;
+      scrollbar-color: #c1c1c1 #f1f1f1;
+
+      // Header section
+      .profile-head {
+        display: flex;
+        align-items: center;
+        margin-bottom: 20px;
+        padding: 20px 0;
+        border-bottom: 1px solid #eee;
+
+        .menu {
+          display: none;
+          margin-right: 15px;
+          font-size: 20px;
+          cursor: pointer;
+          color: #555;
+        }
+
+        .text {
+          h2 {
+            margin: 0;
+            font-size: 24px;
+            color: #333;
+          }
+        }
+      }
+    }
+  }
+}
+
+
+// Mobile (320px - 479px)
+@media (max-width: 479px) {
+  .profile {
+    margin-top: 60px;
+    height: calc(100vh - 60px);
+
+    .profile-container {
+      .profile-sidenav {
+        position: fixed;
+        width: 85%;
+        height: 100%; // Full height, no scroll
+        top: 60px;
+        transform: translateX(-100%);
+        z-index: 1001;
+        overflow-y: hidden; // Prevent scrolling
+
+        &.open {
+          transform: translateX(0);
+        }
+
+        .menu {
+          display: block;
+        }
+
+        .sideNav-lists {
+          padding: 2rem 0;
+          margin-top: 10px;
+
+          .sideNav-list {
+            padding: 10px 12px;
+            font-size: 12px;
+
+            svg {
+              font-size: 14px;
+              margin-right: 8px;
+            }
+          }
+        }
+      }
+
+      .profile-content {
+        height: 100%; // Full height
+        padding: 10px;
+
+        .profile-head {
+          padding: 10px 0;
+
+          .menu {
+            display: block;
+            font-size: 18px;
+          }
+
+          h2 {
+            font-size: 16px;
+          }
+        }
+
+        .main-content {
+          padding: 10px;
+        }
+      }
+    }
+  }
+}
+
+// Large Mobile (480px - 767px)
+@media (min-width: 480px) and (max-width: 767px) {
+  .profile {
+    margin-top: 70px;
+    height: calc(100vh - 70px);
+
+    .profile-container {
+      .profile-sidenav {
+        position: fixed;
+        width: 70%;
+        height: 100%; // Full height, no scroll
+        top: 70px;
+        transform: translateX(-100%);
+        z-index: 1001;
+        overflow-y: hidden; // Prevent scrolling
+
+        &.open {
+          transform: translateX(0);
+        }
+
+        .menu {
+          display: block;
+        }
+
+        .sideNav-lists {
+          .sideNav-list {
+            padding: 12px 15px;
+          }
+        }
+      }
+
+      .profile-content {
+        height: 100%; // Full height
+        padding: 15px;
+
+        .profile-head {
+          .menu {
+            display: block;
+          }
+
+          h2 {
+            font-size: 18px;
+          }
+        }
+      }
+    }
+  }
+}
+
+// Tablet (768px - 1023px)
+@media (min-width: 768px) and (max-width: 1023px) {
+  .profile {
+    margin-top: 80px;
+    height: calc(100vh - 80px);
+
+    .profile-container {
+      .profile-sidenav {
+        width: 200px;
+        height: 100%; // Full height
+        overflow-y: hidden; // Prevent scrolling
+
+        .sideNav-lists {
+          .sideNav-list {
+            padding: 10px 15px;
+            font-size: 13px;
+
+            svg {
+              font-size: 16px;
+            }
+          }
+        }
+      }
+
+      .profile-content {
+        height: 100%; // Full height
+        padding: 15px;
+
+        .profile-head {
+          h2 {
+            font-size: 20px;
+          }
+        }
+      }
+    }
+  }
+}
+
+// Laptop (1024px - 1443px)
+@media (min-width: 1024px) and (max-width: 1443px) {
+  .profile {
+    height: calc(100vh - 80px);
+    
+    .profile-container {
+      .profile-sidenav {
+        width: 220px;
+        height: 100%; // Full height
+        overflow-y: hidden; // Prevent scrolling
+
+        .sideNav-lists {
+          .sideNav-list {
+            padding: 12px 18px;
+          }
+        }
+      }
+
+      .profile-content {
+        height: 100%; // Full height
+
+        .profile-head {
+          h2 {
+            font-size: 22px;
+          }
+        }
+      }
+    }
+  }
+}
+
+// Computer (1444px - 2559px)
+@media (min-width: 1444px) and (max-width: 2559px) {
+  .profile {
+    height: calc(100vh - 80px);
+    
+    .profile-container {
+      .profile-sidenav {
+        width: 250px;
+        height: 100%; // Full height
+        overflow-y: hidden; // Prevent scrolling
+      }
+
+      .profile-content {
+        height: 100%; // Full height
+        padding: 25px;
+
+        .profile-head {
+          h2 {
+            font-size: 24px;
+          }
+        }
+      }
+    }
+  }
+}
+
+// Large Desktop (2560px and up)
+@media (min-width: 2560px) {
+  .profile {
+    height: calc(100vh - 80px);
+    
+    .profile-container {
+      .profile-sidenav {
+        width: 280px;
+        height: 100%; // Full height
+        overflow-y: hidden; // Prevent scrolling
+
+        .sideNav-lists {
+          padding: 25px 0;
+
+          .sideNav-list {
+            padding: 15px 25px;
+            font-size: 16px;
+
+            svg {
+              font-size: 20px;
+            }
+          }
+        }
+      }
+
+      .profile-content {
+        height: 100%; // Full height
+        padding: 30px;
+
+        .profile-head {
+          h2 {
+            font-size: 28px;
+          }
+        }
+      }
+    }
+  }
+}

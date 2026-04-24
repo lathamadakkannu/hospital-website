@@ -1,0 +1,679 @@
+// Variables
+$primary-color: var(--primary-color);
+$secondary-color: var(--secondary-color);
+$accent-color: #dc2626;
+$light-gray: #f8fafc;
+$medium-gray: #e2e8f0;
+$dark-gray: #334155;
+$text-color: #1e293b;
+$text-light: #64748b;
+$white: #ffffff;
+$shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+$shadow-md: 0 6px 12px rgba(0, 0, 0, 0.15);
+$border-radius: 0.5rem;
+$transition: all 0.3s ease;
+$section-spacing: 3rem;
+$error-color: #e74c3c;
+
+// Base styles
+.view-services-container {
+  padding: 2rem;
+  width: 90%;
+  margin: 0 auto;
+  color: $text-color;
+  margin-top: 5rem;
+  line-height: 1.6;
+
+  // Common styles
+  .section-title {
+    font-size: 1.875rem;
+    font-weight: 700;
+    color: $text-color;
+    margin-bottom: 1.5rem;
+    position: relative;
+    
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: -0.5rem;
+      left: 0;
+      width: 3rem;
+      height: 0.25rem;
+      background: $primary-color;
+      border-radius: 0.125rem;
+    }
+  }
+
+  // Loading state
+  &.loading-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 50vh;
+    gap: 1.5rem;
+
+    .loading-text {
+      color: $text-light;
+      font-size: 1.125rem;
+    }
+  }
+
+  // Error state
+  &.error-state {
+    text-align: center;
+    padding: 3rem 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+    min-height: 50vh;
+    justify-content: center;
+
+    .error-icon {
+      width: 4rem;
+      height: 4rem;
+      background-color: $accent-color;
+      color: $white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      font-weight: bold;
+    }
+
+    h3 {
+      font-size: 1.5rem;
+      color: $dark-gray;
+      max-width: 30rem;
+    }
+
+    .retry-button {
+      padding: 0.75rem 1.5rem;
+      background-color: $primary-color;
+      color: $white;
+      border: none;
+      border-radius: $border-radius;
+      cursor: pointer;
+      transition: $transition;
+      font-size: 1rem;
+      font-weight: 500;
+
+      &:hover {
+        background-color: $secondary-color;
+        transform: translateY(-2px);
+      }
+    }
+  }
+
+  // No data state
+  &.no-data {
+    text-align: center;
+    padding: 3rem 2rem;
+    min-height: 50vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+
+    .error-message {
+      font-size: 1.5rem;
+      color: $dark-gray;
+    }
+  }
+
+  // Back button
+  .back-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background-color: transparent;
+    border: none;
+    color: $primary-color;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    margin-bottom: 1.5rem;
+    padding: 0.5rem 1rem;
+    border-radius: $border-radius;
+    transition: $transition;
+
+    &:hover {
+      background-color: rgba($primary-color, 0.1);
+      transform: translateX(-3px);
+    }
+
+    &:active {
+      transform: translateX(0);
+    }
+  }
+
+  // Service Header
+  .service-header {
+    text-align: center;
+    margin-bottom: $section-spacing;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid $medium-gray;
+
+    .service-title {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: $text-color;
+      margin-bottom: 1rem;
+      line-height: 1.2;
+      letter-spacing: -0.025em;
+    }
+
+    .service-subtitle {
+      font-size: 1.25rem;
+      color: $text-light;
+      max-width: 800px;
+      margin: 0 auto 1.5rem;
+      line-height: 1.6;
+    }
+
+    .service-meta {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin-top: 1.5rem;
+      flex-wrap: wrap;
+
+      span {
+        padding: 0.5rem 1rem;
+        border-radius: 9999px;
+        font-size: 0.875rem;
+        font-weight: 500;
+      }
+
+      .category {
+        background-color: rgba($primary-color, 0.1);
+        color: $primary-color;
+      }
+
+      .duration {
+        background-color: rgba($accent-color, 0.1);
+        color: $accent-color;
+      }
+    }
+  }
+
+  // Service Content
+  .service-content {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3rem;
+    margin-bottom: $section-spacing;
+
+    .service-image-container {
+      flex: 1 1 45%;
+      min-width: 20rem;
+
+      .service-image {
+        width: 100%;
+        height: auto;
+        border-radius: $border-radius;
+        box-shadow: $shadow;
+        object-fit: cover;
+        aspect-ratio: 16/9;
+        transition: $transition;
+
+        &:hover {
+          transform: scale(1.01);
+          box-shadow: $shadow-md;
+        }
+      }
+
+      .image-caption {
+        margin-top: 0.75rem;
+        font-size: 0.875rem;
+        color: $text-light;
+        text-align: center;
+        font-style: italic;
+      }
+    }
+
+    .service-details {
+      flex: 1 1 50%;
+      min-width: 20rem;
+
+      .details-title {
+        @extend .section-title;
+      }
+
+      .details-description {
+        line-height: 1.8;
+        margin-bottom: 2rem;
+        font-size: 1.125rem;
+        color: $text-color;
+      }
+
+      .features-section {
+        margin-bottom: 2.5rem;
+
+        .features-title {
+          @extend .section-title;
+          margin-bottom: 1.5rem;
+        }
+
+        .features-list {
+          list-style-type: none;
+          padding-left: 0;
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+          gap: 1rem;
+
+          .feature-item {
+            padding: 1rem;
+            margin-bottom: 0.5rem;
+            background-color: $light-gray;
+            border-left: 4px solid $primary-color;
+            font-size: 1rem;
+            border-radius: 0 $border-radius $border-radius 0;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            transition: $transition;
+
+            &:hover {
+              transform: translateX(4px);
+            }
+
+            .feature-icon {
+              color: $primary-color;
+              font-weight: bold;
+              margin-top: 0.125rem;
+            }
+          }
+        }
+      }
+
+      .additional-info {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 1.5rem;
+
+        .info-card {
+          padding: 1.5rem;
+          background-color: $white;
+          border-radius: $border-radius;
+          box-shadow: $shadow;
+          transition: $transition;
+          border: 1px solid $medium-gray;
+
+          &:hover {
+            transform: translateY(-5px);
+            box-shadow: $shadow-md;
+          }
+
+          .info-title {
+            color: $primary-color;
+            margin-bottom: 0.75rem;
+            font-size: 1.125rem;
+            font-weight: 600;
+          }
+
+          .info-text {
+            font-size: 1rem;
+            color: $text-color;
+            line-height: 1.6;
+          }
+        }
+      }
+    }
+  }
+
+  // Testimonials
+  .service-testimonials {
+    margin: $section-spacing 0;
+    padding: 2.5rem 0;
+    border-top: 1px solid $medium-gray;
+    border-bottom: 1px solid $medium-gray;
+
+    .testimonials-title {
+      @extend .section-title;
+      text-align: center;
+      margin-bottom: 2.5rem;
+
+      &::after {
+        left: 50%;
+        transform: translateX(-50%);
+      }
+    }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+
+      .testimonial-card {
+        background-color: $white;
+        padding: 1.75rem;
+        border-radius: $border-radius;
+        box-shadow: $shadow;
+        transition: $transition;
+        border: 1px solid $medium-gray;
+
+        &:hover {
+          transform: translateY(-5px);
+          box-shadow: $shadow-md;
+        }
+
+        .testimonial-text {
+          font-style: italic;
+          line-height: 1.7;
+          margin-bottom: 1.5rem;
+          color: $text-color;
+          position: relative;
+          padding-left: 1.5rem;
+
+          &::before {
+            content: '"';
+            position: absolute;
+            left: 0;
+            top: -0.5rem;
+            font-size: 3rem;
+            color: rgba($primary-color, 0.2);
+            font-family: serif;
+            line-height: 1;
+          }
+        }
+
+        .testimonial-author {
+          .author-name {
+            display: block;
+            font-weight: 600;
+            color: $text-color;
+          }
+
+          .author-position {
+            display: block;
+            font-size: 0.875rem;
+            color: $text-light;
+          }
+        }
+      }
+    }
+  }
+
+  // Contact Section
+  .contact-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    background-color: $light-gray;
+    padding: 3rem;
+    border-radius: $border-radius;
+    margin-top: $section-spacing;
+    border: 1px solid $medium-gray;
+
+    .contact-info {
+      .contact-title {
+        @extend .section-title;
+        margin-bottom: 1.5rem;
+      }
+
+      .contact-description {
+        line-height: 1.7;
+        margin-bottom: 2rem;
+        color: $text-color;
+      }
+
+      .contact-methods {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+
+        .contact-method {
+          display: flex;
+          align-items: center;
+          gap: 1rem;
+
+          .method-icon {
+            font-size: 1.25rem;
+            color: $primary-color;
+          }
+
+          .method-text {
+            font-size: 1.125rem;
+            color: $text-color;
+          }
+        }
+      }
+    }
+
+    .contact-form {
+      .form-title {
+        @extend .section-title;
+        margin-bottom: 1.5rem;
+      }
+
+      .form-group {
+        margin-bottom: 1.25rem;
+
+        .form-input, .form-textarea {
+          width: 100%;
+          padding: 0.875rem 1rem;
+          border: 1px solid $medium-gray;
+          border-radius: $border-radius;
+          font-size: 1rem;
+          transition: $transition;
+          font-family: inherit;
+          background-color: $white;
+
+          &:focus {
+            border-color: $primary-color;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba($primary-color, 0.1);
+          }
+
+          &::placeholder {
+            color: $text-light;
+          }
+        }
+
+        .form-textarea {
+          resize: none;
+          overflow: hidden; 
+        }
+      }
+
+      .submit-button {
+        background-color: $primary-color;
+        color: $white;
+        border: none;
+        padding: 1rem 2rem;
+        font-size: 1rem;
+        border-radius: $border-radius;
+        cursor: pointer;
+        transition: $transition;
+        width: 100%;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+        margin-top: 0.5rem;
+
+        &:hover {
+          background-color: $secondary-color;
+          transform: translateY(-2px);
+          box-shadow: $shadow;
+        }
+
+        &:active {
+          transform: translateY(0);
+        }
+      }
+    }
+  }
+}
+
+// Mobile (320px - 480px)
+@media (max-width: 480px) {
+  .view-services-container {
+    padding: 1rem;
+    margin-top: 4rem;
+
+    .service-header {
+      margin-bottom: 1.5rem;
+      padding-bottom: 1rem;
+
+      .service-title {
+        font-size: 1.75rem;
+      }
+
+      .service-subtitle {
+        font-size: 1.05rem;
+      }
+
+      .service-meta {
+        flex-direction: column;
+        gap: 0.75rem;
+        align-items: center;
+      }
+    }
+
+    .service-content {
+      flex-direction: column;
+      gap: 2rem;
+      margin-bottom: 2rem;
+
+      .service-image-container,
+      .service-details {
+        min-width: 100%;
+      }
+
+      .service-details {
+        .details-title {
+          font-size: 1.5rem;
+        }
+
+        .features-section {
+          .features-list {
+            grid-template-columns: 1fr;
+          }
+        }
+      }
+    }
+
+    .service-testimonials {
+      margin: 2rem 0;
+      padding: 1.5rem 0;
+
+      .testimonials-title {
+        font-size: 1.5rem;
+      }
+    }
+
+    .contact-section {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      padding: 1.5rem;
+      margin-top: 2rem;
+    }
+  }
+}
+
+// Tablet (481px - 768px)
+@media (min-width: 481px) and (max-width: 768px) {
+  .view-services-container {
+    padding: 1.5rem;
+    margin-top: 4.5rem;
+
+    .service-header {
+      .service-title {
+        font-size: 2rem;
+      }
+
+      .service-subtitle {
+        font-size: 1.1rem;
+      }
+    }
+
+    .service-content {
+      gap: 2rem;
+
+      .service-details {
+        .details-title {
+          font-size: 1.6rem;
+        }
+
+        .features-section {
+          .features-list {
+            grid-template-columns: 1fr 1fr;
+          }
+        }
+      }
+    }
+
+    .contact-section {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+  }
+}
+
+// Laptop (769px - 1024px)
+@media (min-width: 769px) and (max-width: 1024px) {
+  .view-services-container {
+    padding: 2rem;
+    margin-top: 5rem;
+
+    .service-header {
+      .service-title {
+        font-size: 2.25rem;
+      }
+    }
+
+    .service-content {
+      gap: 2.5rem;
+    }
+
+    .contact-section {
+      gap: 2.5rem;
+    }
+  }
+}
+
+// Computer (1025px - 1439px)
+@media (min-width: 1025px) and (max-width: 1439px) {
+  .view-services-container {
+    padding: 2.5rem;
+  }
+}
+
+// Large Desktop (1440px and up)
+@media (min-width: 1440px) {
+  .view-services-container {
+    padding: 3rem;
+
+    .service-header {
+      .service-title {
+        font-size: 2.75rem;
+      }
+
+      .service-subtitle {
+        font-size: 1.3rem;
+      }
+    }
+
+    .service-content {
+      gap: 4rem;
+    }
+
+    .contact-section {
+      gap: 4rem;
+      padding: 4rem;
+    }
+  }
+}
+
+.error-border {
+  border: 1.5px solid $error-color !important;
+}
+
+.error-text {
+  color: $error-color;
+  font-size: 0.85rem;
+  margin-top: 4px;
+}

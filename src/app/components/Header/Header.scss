@@ -1,0 +1,541 @@
+@use "sass:color";
+
+:root {
+  --primary-color: #2c5282;
+  --secondary-color: #4277b8;
+}
+
+// Variables
+$primary-color: var(--primary-color);
+$primary-hover: var(--secondary-color);
+$text-color: #333;
+$white: #ffffff;
+$light-gray: #f5f5f5;
+$medium-gray: #e0e0e0;
+$shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+$transition: all 0.3s ease;
+$overlay-color: rgba(0, 0, 0, 0.5);
+$mobile-nav-width: 280px;
+$tablet-breakpoint: 768px;
+$laptop-breakpoint: 1024px;
+$desktop-breakpoint: 1440px;
+
+.Header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  background-color: $white;
+  box-shadow: $shadow;
+  padding: 1rem 0;
+
+  &__container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 90%;
+    margin: 0 auto;
+    position: relative;
+  }
+
+  &__logo {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: $text-color;
+    text-decoration: none;
+    transition: color $transition;
+    z-index: 1001;
+
+    &:hover {
+      color: $primary-color;
+    }
+  }
+
+  .Header__logoImage {
+    max-height: 40px;
+    width: auto;
+  }
+
+  &__menuButton {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: $text-color;
+    padding: 0.5rem;
+    z-index: 1001;
+  }
+
+  &__nav {
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+  }
+
+  &__link {
+    color: $text-color;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.9rem;
+    transition: color $transition;
+    padding: 0.5rem 0;
+    position: relative;
+
+    &:hover {
+      color: $primary-color;
+      font-weight: 600;
+    }
+
+    &--active {
+      color: $primary-color;
+      font-weight: 800;
+    }
+  }
+
+  &__overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: $overlay-color;
+    z-index: 999;
+    backdrop-filter: blur(2px);
+    display: none;
+  }
+
+  &__loginBtn {
+    padding: 0.5rem 1rem;
+    background-color: $primary-color;
+    color: $white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: background-color $transition;
+
+    &:hover {
+      background-color: $primary-hover;
+    }
+
+    &--mobile {
+      display: none;
+    }
+
+    &--desktop {
+      margin-left: 1.5rem;
+    }
+  }
+
+  // User Profile Styles
+  .user-profile {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    cursor: pointer;
+    transition: opacity $transition;
+
+    &:hover {
+      opacity: 0.8;
+    }
+
+    .user-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid $medium-gray;
+    }
+
+    .user-info {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+      margin-top: 5px;
+      margin-left: 5px;
+
+      .username {
+        font-weight: 600;
+        color: $text-color;
+      }
+
+      .role {
+        font-size: 0.75rem;
+        color: color.adjust($text-color, $lightness: 20%);
+      }
+    }
+
+    &--mobile {
+      display: none;
+      width: 100%;
+      padding: 1rem 0;
+      border-bottom: 1px solid $medium-gray;
+      margin-bottom: 1rem;
+
+      .user-avatar {
+        width: 48px;
+        height: 48px;
+      }
+
+      .user-info {
+        .username {
+          font-size: 1.1rem;
+        }
+
+        .role {
+          font-size: 0.85rem;
+        }
+      }
+    }
+  }
+
+  // Mobile (320px - 767px)
+  @media (max-width: #{$tablet-breakpoint - 1}) {
+    padding: 0.8rem 0;
+
+    &__container {
+      width: 95%;
+      padding: 0 0.5rem;
+    }
+
+    &__menuButton {
+      display: block;
+    }
+
+    &__nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 70%;
+      max-width: $mobile-nav-width;
+      background-color: $white;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 5rem 1.5rem 1.5rem;
+      box-shadow: 5px 0 15px rgba(0, 0, 0, 0.1);
+      transform: translateX(-100%);
+      transition: transform $transition;
+      z-index: 1000;
+
+      &--open {
+        transform: translateX(0);
+      }
+    }
+
+    &__link {
+      padding: 0.75rem 0;
+      font-size: 1rem;
+      width: 100%;
+      border-bottom: 1px solid $light-gray;
+
+      &--active {
+        border-bottom: 2px solid $primary-color;
+      }
+    }
+
+    &__overlay {
+      display: block;
+    }
+
+    &__loginBtn {
+      &--mobile {
+        display: block;
+        width: 100%;
+        padding: 0.75rem;
+        margin-top: 1rem;
+        text-align: center;
+      }
+
+      &--desktop {
+        display: none;
+      }
+    }
+
+    .user-profile {
+      &--desktop {
+        display: none;
+      }
+
+      &--mobile {
+        display: flex;
+      }
+    }
+  }
+
+  // Tablet (768px - 1023px)
+  @media (min-width: $tablet-breakpoint) and (max-width: #{$laptop-breakpoint - 1}) {
+    padding: 1.2rem 0;
+
+    &__container {
+      width: 90%;
+    }
+
+    &__logo {
+      font-size: 1.4rem;
+    }
+
+    &__nav {
+      gap: 1rem;
+    }
+
+    &__link {
+      font-size: 0.95rem;
+    }
+
+    &__loginBtn {
+      &--desktop {
+        margin-left: 1rem;
+        padding: 0.5rem 0.8rem;
+        font-size: 0.9rem;
+      }
+    }
+
+    .user-profile {
+      .user-avatar {
+        width: 32px;
+        height: 32px;
+      }
+
+      .user-info {
+        .username {
+          font-size: 0.9rem;
+        }
+
+        .role {
+          font-size: 0.7rem;
+        }
+      }
+    }
+  }
+
+  // Laptop (1024px - 1439px)
+  @media (min-width: $laptop-breakpoint) and (max-width: #{$desktop-breakpoint - 1}) {
+    padding: 1.3rem 0;
+
+    &__container {
+      width: 90%;
+    }
+
+    &__logo {
+      font-size: 1.5rem;
+    }
+
+    &__nav {
+      gap: 1.75rem;
+    }
+
+    &__link {
+      font-size: 1rem;
+    }
+
+    &__loginBtn {
+      &--desktop {
+        margin-left: 2rem;
+      }
+    }
+
+    .user-profile {
+      .user-avatar {
+        width: 36px;
+        height: 36px;
+      }
+
+      .user-info {
+        .username {
+          font-size: 1rem;
+        }
+
+        .role {
+          font-size: 0.75rem;
+        }
+      }
+    }
+  }
+
+  // Desktop (1440px and up)
+  @media (min-width: $desktop-breakpoint) {
+    padding: 1.5rem 0;
+
+    &__container {
+      width: 85%;
+    }
+
+    &__logo {
+      font-size: 1.6rem;
+    }
+
+    &__nav {
+      gap: 2rem;
+    }
+
+    &__link {
+      font-size: 1.05rem;
+    }
+
+    &__loginBtn {
+      &--desktop {
+        margin-left: 2.5rem;
+        padding: 0.6rem 1.2rem;
+        font-size: 1rem;
+      }
+    }
+
+    .user-profile {
+      .user-avatar {
+        width: 40px;
+        height: 40px;
+      }
+
+      .user-info {
+        .username {
+          font-size: 1.05rem;
+        }
+
+        .role {
+          font-size: 0.8rem;
+        }
+      }
+    }
+  }
+}
+
+
+// Add these styles to your Header.scss file
+
+.confirmation-overlay-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+  backdrop-filter: blur(4px);
+  animation: fadeIn 0.2s ease-in;
+}
+
+.confirmation-dialog-header {
+  background: white;
+  border-radius: 12px;
+  padding: 24px;
+  max-width: 440px;
+  width: 90%;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+  animation: slideUp 0.3s ease-out;
+}
+
+.dialog-title-header {
+  font-size: 20px;
+  font-weight: 600;
+  color: #1a1a1a;
+  margin: 0 0 12px 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  
+  &::before {
+    content: '⚠️';
+    font-size: 24px;
+  }
+}
+
+.dialog-message-header {
+  font-size: 15px;
+  color: #4a4a4a;
+  line-height: 1.5;
+  margin: 0 0 24px 0;
+}
+
+.dialog-actions-header {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+}
+
+.dialog-btn-header {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  min-width: 100px;
+
+  &:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+.dialog-btn--cancel-header {
+  background: #f0f0f0;
+  color: #333;
+
+  &:hover {
+    background: #e0e0e0;
+  }
+}
+
+.dialog-btn--confirm-header {
+  background: #dc3545;
+  color: white;
+
+  &:hover {
+    background: #c82333;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@media (max-width: 768px) {
+  .confirmation-dialog-header {
+    padding: 20px;
+    max-width: 350px;
+  }
+
+  .dialog-title-header {
+    font-size: 18px;
+  }
+
+  .dialog-message-header {
+    font-size: 14px;
+  }
+
+  .dialog-actions-header {
+    flex-direction: column-reverse;
+    gap: 8px;
+  }
+
+  .dialog-btn-header {
+    width: 100%;
+    min-width: unset;
+  }
+}
